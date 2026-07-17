@@ -1,13 +1,19 @@
 import streamlit as st
 from openai import OpenAI
-from dotenv import load_dotenv
 import os
+import streamlit as st
 from ddgs import DDGS
 
-# ---------- 初始化配置 ----------
-load_dotenv()
+# 优先使用 Streamlit Cloud 的 secrets，本地回退到 .env
+try:
+    api_key = st.secrets["DEEPSEEK_API_KEY"]
+except Exception:
+    from dotenv import load_dotenv
+    load_dotenv()
+    api_key = os.getenv("DEEPSEEK_API_KEY")
+
 client = OpenAI(
-    api_key=os.getenv("DEEPSEEK_API_KEY"),
+    api_key=api_key,
     base_url="https://api.deepseek.com"
 )
 
